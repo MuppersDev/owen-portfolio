@@ -1,7 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Briefcase, MapPin } from "lucide-react";
+import PageHero from "@/components/ui/PageHero";
+import Reveal from "@/components/ui/Reveal";
+import Closing from "@/components/ui/Closing";
 
 const experiences = [
   {
@@ -48,92 +47,38 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section className="px-6 py-32">
-      <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <p className="text-sm uppercase tracking-[0.3em] text-violet-400">
-            Experience
-          </p>
+    <>
+      <PageHero
+        title="Business, operations and customers."
+        lead="My professional experience combines administrative operations, financial coordination, customer engagement and practical problem solving."
+        image="/images/korea/image16.jpg"
+        focus="center 70%"
+      />
 
-          <h1 className="mt-6 text-5xl font-bold tracking-tight md:text-6xl">
-            Business, operations, and customer strategy.
-          </h1>
-
-          <p className="mt-6 max-w-3xl text-xl leading-relaxed text-zinc-400">
-            My professional experience combines administrative operations,
-            financial coordination, customer engagement, and strategic problem
-            solving.
-          </p>
-        </motion.div>
-
-        <div className="mt-16 space-y-6">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.role}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/10">
-                    <Briefcase className="h-5 w-5 text-violet-400" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <h2 className="text-xl font-bold">{exp.role}</h2>
-                      {exp.current && (
-                        <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
-                          Current
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-1 text-sm font-medium text-zinc-300">
-                      {exp.company}
-                    </p>
-                    <div className="mt-1 flex items-center gap-1.5 text-xs text-zinc-500">
-                      <MapPin className="h-3 w-3" />
-                      {exp.location}
-                    </div>
-                  </div>
-                </div>
-                <p className="text-xs uppercase tracking-widest text-violet-400/70">
-                  {exp.date}
-                </p>
-              </div>
-
-              <p className="mt-5 text-sm leading-relaxed text-zinc-400">
-                {exp.description}
-              </p>
-
-              <ul className="mt-5 space-y-2.5">
-                {exp.highlights.map((h) => (
-                  <li key={h} className="flex gap-3 text-sm text-zinc-400">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400/60" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                {exp.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/8 bg-white/[0.05] px-3.5 py-1 text-xs text-zinc-300"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+      <section className="pt-20">
+        <div className="wrap">
+          <ol className="border-l border-line">
+            {experiences.map((exp) => (
+              <li key={exp.role} className="relative pb-16 pl-7 last:pb-0 md:pl-12">
+                <span className={`absolute -left-[7px] top-3 h-[13px] w-[13px] rounded-full ${exp.current ? "bg-sun shadow-[0_0_18px_#ff8a5c]" : "bg-mut"}`} />
+                <Reveal>
+                  <p className="text-sm text-sun">{exp.date}{exp.current ? " (current)" : ""}</p>
+                  <h2 className="h3 mt-2">{exp.role}</h2>
+                  <p className="mt-2">{exp.company}, {exp.location}</p>
+                  <p className="mt-4 max-w-2xl text-mut">{exp.description}</p>
+                  <ul className="mt-5 max-w-2xl list-disc space-y-2 pl-5 text-[15px] text-mut marker:text-sun">
+                    {exp.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 max-w-2xl">{exp.skills.join(", ")}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
+      <Closing />
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Owen Battis — Strategic Marketing Graduate";
+export const alt = "Owen Battis, Strategic Marketing Graduate";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ export default function OGImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          backgroundColor: "#0d0d0f",
+          backgroundColor: "#09080f",
           fontFamily: "Inter, system-ui, sans-serif",
         }}
       >
@@ -24,7 +24,7 @@ export default function OGImage() {
           style={{
             fontSize: 24,
             letterSpacing: "0.25em",
-            color: "#a78bfa",
+            color: "#ff8a5c",
             textTransform: "uppercase" as const,
             marginBottom: 32,
             fontWeight: 500,
@@ -36,7 +36,7 @@ export default function OGImage() {
           style={{
             fontSize: 96,
             fontWeight: 700,
-            color: "#ffffff",
+            color: "#f6f2f4",
             lineHeight: 1.1,
             marginBottom: 32,
           }}
@@ -46,13 +46,13 @@ export default function OGImage() {
         <div
           style={{
             fontSize: 34,
-            color: "#a1a1aa",
+            color: "#aaa3b8",
             lineHeight: 1.5,
             maxWidth: 800,
             fontWeight: 400,
           }}
         >
-          Strategy, creativity, and global perspective.
+          Curious about markets, and about the world.
         </div>
         <div
           style={{
@@ -60,7 +60,7 @@ export default function OGImage() {
             bottom: 60,
             right: 80,
             fontSize: 16,
-            color: "#52525b",
+            color: "#aaa3b8",
             fontWeight: 400,
           }}
         >

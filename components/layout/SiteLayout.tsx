@@ -1,4 +1,6 @@
 import { ReactNode } from "react";
+import { MotionConfig } from "@/components/fx/Motion";
+import ScrollProgress from "@/components/fx/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/ui/Footer";
 
@@ -8,12 +10,15 @@ interface SiteLayoutProps {
 
 export default function SiteLayout({ children }: SiteLayoutProps) {
   return (
-    <div className="min-h-screen bg-[#0d0d0f] text-white">
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen">
+        <ScrollProgress />
+        <Navbar />
 
-      <main>{children}</main>
+        <main className="night">{children}</main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

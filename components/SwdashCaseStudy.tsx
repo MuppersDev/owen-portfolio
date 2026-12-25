@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import SwdashDemo from "./SwdashDemo";
+import PageHero from "@/components/ui/PageHero";
+import Closing from "@/components/ui/Closing";
 
 const technologies = [
   "React",
@@ -15,72 +17,34 @@ const technologies = [
 
 export default function SwdashCaseStudy() {
   return (
-    <section className="px-6 py-32">
-      <div className="mx-auto max-w-6xl">
-        {/* Back Button */}
-        <div className="flex justify-end">
-          <Link
-            href="/work"
-            className="rounded-full bg-white px-7 py-3 text-sm font-medium text-black transition hover:bg-zinc-200"
-          >
-            ← Back to Case Studies
-          </Link>
-        </div>
+    <>
+      <PageHero title="SWDASH" lead="Turning player frustration into an officially integrated game tool." image="/images/korea/image16.jpg" focus="center 35%">
+        <Link href="/work" className="btn btn-ghost">Back to all work</Link>
+      </PageHero>
 
-        {/* Hero */}
-        <div className="relative mt-20 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-10 md:p-16">
-          <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl" />
-
-          <div className="relative">
-            <p className="text-sm uppercase tracking-[0.3em] text-violet-400">
-              Featured Project
-            </p>
-
-            <h1 className="mt-6 text-6xl font-bold tracking-tight md:text-8xl">
-              SWDASH
-            </h1>
-
-            <h2 className="mt-6 max-w-3xl text-2xl font-semibold leading-relaxed text-zinc-200 md:text-3xl">
-              Turning player frustration into an officially integrated game
-              tool.
-            </h2>
-
-            <p className="mt-8 max-w-3xl text-xl leading-relaxed text-zinc-400">
-              A community-built dashboard designed to simplify Scapewatch's
-              complex systems, organize gameplay data, and help players make
-              faster, smarter decisions.
-            </p>
-
-            <div className="mt-12 grid gap-6 border-t border-white/10 pt-10 md:grid-cols-3">
-              <div>
-                <p className="text-2xl font-bold">Built</p>
-                <p className="mt-2 text-sm text-zinc-500">
-                  Independently developed community tool
-                </p>
+      <section className="pt-16">
+        <div className="wrap">
+          <p className="max-w-3xl font-display text-[clamp(24px,2.6vw,34px)] leading-snug">
+            A community-built dashboard designed to simplify Scapewatch&apos;s complex systems, organize gameplay data and help players make faster, smarter decisions.
+          </p>
+          <div className="mt-12 grid gap-7 md:grid-cols-3">
+            {[
+              ["Built", "Independently developed community tool"],
+              ["Designed", "Around real player workflows"],
+              ["Integrated", "Adopted into the official game experience"],
+            ].map(([title, text]) => (
+              <div key={title} className="border-t border-line pt-5">
+                <p className="font-display text-4xl">{title}</p>
+                <p className="mt-2 text-sm text-mut">{text}</p>
               </div>
-
-              <div>
-                <p className="text-2xl font-bold">Designed</p>
-                <p className="mt-2 text-sm text-zinc-500">
-                  Around real player workflows
-                </p>
-              </div>
-
-              <div>
-                <p className="text-2xl font-bold text-violet-400">Integrated</p>
-                <p className="mt-2 text-sm text-zinc-500">
-                  Adopted into the official game experience
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
 
         {/* Demo */}
         <section className="mt-28">
-          <h2 className="text-4xl font-bold">Interactive Demo</h2>
+          <h2 className="h3">Interactive Demo</h2>
 
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-zinc-400">
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-mut">
             A portfolio recreation of SWDASH using mock data. The original tool
             connects with live game information, but this demo showcases the
             interface, organization, and user experience.
@@ -99,17 +63,14 @@ export default function SwdashCaseStudy() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-3xl border border-red-500/10 bg-red-500/[0.03] p-8 md:p-10"
+              className="panel p-8 md:p-10"
             >
-              <p className="text-sm uppercase tracking-[0.3em] text-red-400/80">
-                The Problem
-              </p>
-              <h2 className="mt-4 text-3xl font-bold">
+              <h2 className="mt-4 text-[34px]">
                 Data everywhere, answers nowhere.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-zinc-400">
+              <p className="mt-4 text-base leading-relaxed text-mut">
                 Scapewatch gives players access to a lot of information, but
-                it's scattered across different menus, panels, and systems.
+                it&apos;s scattered across different menus, panels, and systems.
                 Players were constantly switching between screens, doing mental
                 math, and losing time just trying to figure out basic things.
               </p>
@@ -122,7 +83,7 @@ export default function SwdashCaseStudy() {
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <span className="mt-0.5 text-base">{item.icon}</span>
-                    <p className="text-sm leading-relaxed text-zinc-400">{item.text}</p>
+                    <p className="text-sm leading-relaxed text-mut">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -134,15 +95,12 @@ export default function SwdashCaseStudy() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="rounded-3xl border border-emerald-500/10 bg-emerald-500/[0.03] p-8 md:p-10"
+              className="panel p-8 md:p-10"
             >
-              <p className="text-sm uppercase tracking-[0.3em] text-emerald-400/80">
-                The Solution
-              </p>
-              <h2 className="mt-4 text-3xl font-bold">
+              <h2 className="mt-4 text-[34px]">
                 One dashboard. Everything you need.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-zinc-400">
+              <p className="mt-4 text-base leading-relaxed text-mut">
                 SWDASH pulls live game data into a single overlay panel that
                 runs alongside gameplay. Every stat, rate, and log is
                 calculated automatically and organized into tabs players
@@ -158,8 +116,8 @@ export default function SwdashCaseStudy() {
                   <div key={i} className="flex items-start gap-3">
                     <span className="mt-0.5 text-base">{item.icon}</span>
                     <div>
-                      <p className="text-sm font-medium text-zinc-200">{item.label}</p>
-                      <p className="text-sm text-zinc-500">{item.text}</p>
+                      <p className="text-sm font-medium text-ink">{item.label}</p>
+                      <p className="text-sm text-mut">{item.text}</p>
                     </div>
                   </div>
                 ))}
@@ -169,16 +127,13 @@ export default function SwdashCaseStudy() {
         </section>
 
         {/* Recognition */}
-        <section className="mt-32 rounded-3xl border border-violet-400/30 bg-violet-500/[0.08] p-10">
-          <p className="text-sm uppercase tracking-[0.3em] text-violet-300">
-            Recognition
-          </p>
+        <section className="mt-32 panel p-10">
 
-          <h2 className="mt-5 text-4xl font-bold">
+          <h2 className="mt-5 h3">
             Implemented into the official game
           </h2>
 
-          <p className="mt-6 max-w-4xl text-lg leading-relaxed text-zinc-300">
+          <p className="mt-6 max-w-4xl text-lg leading-relaxed text-ink">
             What started as a community-built tool became part of the official
             Scapewatch experience. The project showed how identifying user
             problems and building practical solutions can create meaningful
@@ -187,16 +142,13 @@ export default function SwdashCaseStudy() {
         </section>
 
         {/* Closing */}
-        <section className="mt-32 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-12">
+        <section className="mt-32 panel p-8 md:p-12">
           <div className="grid gap-10 lg:grid-cols-5">
             <div className="lg:col-span-3">
-              <p className="text-sm uppercase tracking-[0.3em] text-violet-400">
-                Takeaway
-              </p>
-              <h2 className="mt-4 text-3xl font-bold">
+              <h2 className="mt-4 text-[34px]">
                 Find a real problem, build the right solution.
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-zinc-400">
+              <p className="mt-4 text-base leading-relaxed text-mut">
                 SWDASH started because players were frustrated — and instead of
                 waiting for someone else to fix it, I built the tool myself.
                 Understanding the users, designing around their actual
@@ -206,23 +158,17 @@ export default function SwdashCaseStudy() {
               </p>
             </div>
             <div className="lg:col-span-2">
-              <p className="text-sm uppercase tracking-[0.3em] text-zinc-500">
-                Built With
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <ul className="list mt-4">
                 {technologies.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-white/8 bg-white/[0.05] px-4 py-1.5 text-sm text-zinc-300"
-                  >
-                    {item}
-                  </span>
+                  <li key={item}>{item}</li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
-      </div>
-    </section>
+        </div>
+      </section>
+      <Closing />
+    </>
   );
 }

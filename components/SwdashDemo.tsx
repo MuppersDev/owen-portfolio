@@ -592,7 +592,7 @@ export default function SwdashDemo() {
 
   return (
     <div
-      className="mx-auto w-full max-w-[780px] overflow-hidden rounded-xl border border-zinc-700/60 shadow-2xl shadow-black/60"
+      className="keep-dark mx-auto w-full max-w-[780px] overflow-hidden rounded-xl border border-zinc-700/60 shadow-2xl shadow-black/60"
       style={{ background: "linear-gradient(180deg, #18181c 0%, #111114 100%)" }}
     >
       {/* title bar */}

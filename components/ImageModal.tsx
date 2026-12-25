@@ -46,6 +46,7 @@ export default function ImageModal({ src, alt }: ImageModalProps) {
             >
               <button
                 onClick={() => setOpen(false)}
+                aria-label="Close"
                 className="absolute -right-3 -top-3 z-10 rounded-full border border-white/20 bg-black/80 p-2 text-white transition hover:bg-white/10"
               >
                 <X size={20} />

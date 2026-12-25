@@ -1,87 +1,60 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import Reveal from "@/components/ui/Reveal";
 
-import { motion } from "framer-motion";
-
+// each strength is shown with something real behind it
 const capabilities = [
   {
-    title: "Marketing Strategy",
-    description:
-      "Developing strategies through consumer insights, market research, competitive analysis, and brand-focused thinking.",
-    skills: [
-      "Marketing Strategy",
-      "Consumer Insights",
-      "Market Research",
-      "Brand Development",
-    ],
+    title: "Marketing strategy",
+    text: "Consumer insights, market research and brand development, put to work running a company in the GLO-BUS simulation.",
+    image: "/images/case-studies/globus-decisions.png",
+    alt: "Pricing and advertising decisions in the GLO-BUS simulation",
+    href: "/work/globus",
+    span: "md:col-span-7",
   },
   {
-    title: "Business Analysis",
-    description:
-      "Using analytical thinking and financial concepts to evaluate decisions, identify opportunities, and support business goals.",
-    skills: [
-      "Competitive Analysis",
-      "Financial Analysis",
-      "Excel",
-      "Data Interpretation",
-    ],
+    title: "Global perspective",
+    text: "International business and cross-cultural communication, from a semester in Korea.",
+    image: "/images/korea/image9.jpg",
+    alt: "Volcanic rock arch, Jeju Island",
+    href: "/education#korea",
+    span: "md:col-span-5",
+    focus: "object-center",
   },
   {
-    title: "Global Perspective",
-    description:
-      "Applying cross-cultural communication and international experiences to understand different markets and perspectives.",
-    skills: [
-      "International Business",
-      "Cross-Cultural Communication",
-      "Adaptability",
-    ],
+    title: "Business analysis",
+    text: "Competitive and financial analysis, Excel, and making sense of data like these price indexes.",
+    image: "/images/tideline/market.webp",
+    alt: "Market Watch price indexes in Tideline",
+    href: "/work/tideline",
+    span: "md:col-span-5",
   },
   {
-    title: "Technology & Innovation",
-    description:
-      "Exploring AI tools and emerging technology to improve workflows, solve problems, and create new opportunities.",
-    skills: ["AI Tools", "Automation", "Digital Platforms", "Problem Solving"],
+    title: "Technology and AI",
+    text: "AI tools and automation, used to build and release a Windows app.",
+    image: "/images/tideline/launcher.webp",
+    alt: "The Tideline launcher",
+    href: "/work/tideline",
+    span: "md:col-span-7",
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="px-6 py-32">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-sm uppercase tracking-[0.3em] text-violet-400">
-          Capabilities
-        </p>
-
-        <h2 className="mt-6 text-5xl font-bold tracking-tight md:text-6xl">
-          Skills built through strategy, experience, and curiosity.
-        </h2>
-
-        <div className="mt-16 divide-y divide-white/10 border-y border-white/10">
-          {capabilities.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="grid gap-6 py-10 md:grid-cols-[300px_1fr]"
-            >
-              <h3 className="text-2xl font-semibold">{item.title}</h3>
-
-              <div>
-                <p className="max-w-3xl text-zinc-400">{item.description}</p>
-
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {item.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full border border-white/10 px-4 py-2 text-sm text-zinc-400"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+    <section className="pt-32">
+      <div className="wrap">
+        <h2 className="h2">What I bring</h2>
+        <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-12">
+          {capabilities.map((item) => (
+            <Reveal key={item.title} className={item.span}>
+              <Link href={item.href} className="group block">
+                <div className="relative h-[240px] overflow-hidden rounded-xl md:h-[340px]">
+                  <Image src={item.image} alt={item.alt} fill unoptimized className={`object-cover transition duration-700 group-hover:scale-105 ${item.focus ?? "object-left-top"}`} />
                 </div>
-              </div>
-            </motion.div>
+                <h3 className="mt-4 text-[28px] group-hover:text-sun">{item.title}</h3>
+                <p className="mt-1 max-w-lg text-mut">{item.text}</p>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </div>

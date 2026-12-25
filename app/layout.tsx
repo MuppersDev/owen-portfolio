@@ -1,29 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Newsreader, Sora } from "next/font/google";
 import "./globals.css";
 
 import { Analytics } from "@vercel/analytics/next";
 import SiteLayout from "@/components/layout/SiteLayout";
 import PageTransition from "@/components/layout/PageTransition";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Newsreader({
+  variable: "--font-disp",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Sora({
+  variable: "--font-body",
   subsets: ["latin"],
 });
+
+const description =
+  "Portfolio of Owen Battis: marketing, data analysis, business operations and AI-assisted projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://owenbattis.vercel.app"),
-  title: "Owen Battis | Strategic Marketing Graduate",
-  description:
-    "Portfolio of Owen Battis showcasing marketing strategy, business projects, and AI automation experience.",
+  title: {
+    default: "Owen Battis | Marketing, data and AI projects",
+    template: "%s | Owen Battis",
+  },
+  description,
   openGraph: {
-    title: "Owen Battis | Strategic Marketing Graduate",
-    description: "Strategy, creativity, and global perspective.",
+    title: "Owen Battis | Marketing, data and AI projects",
+    description,
   },
   twitter: {
     card: "summary_large_image",
@@ -39,9 +44,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0d0d0f] text-white">
+      <body className="min-h-full font-sans">
         <SiteLayout>
           <PageTransition>{children}</PageTransition>
         </SiteLayout>

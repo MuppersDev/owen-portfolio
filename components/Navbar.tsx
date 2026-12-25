@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 const links = [
+  { name: "Work", href: "/work" },
   { name: "About", href: "/about" },
   { name: "Experience", href: "/experience" },
-  { name: "Featured Work", href: "/work" },
   { name: "Education", href: "/education" },
   { name: "Resume", href: "/resume" },
   { name: "Contact", href: "/contact" },
@@ -15,127 +15,68 @@ const links = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  // The menu is open only for the page it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menuOpen = openOn === pathname;
+  const isActive = (href: string) => pathname === href || (href === "/work" && pathname.startsWith("/work"));
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const check = () => setScrolled(window.scrollY > 40);
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  const solid = scrolled || menuOpen;
 
   return (
-    <>
-      <header
-        className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-          scrolled || menuOpen
-            ? "bg-[#0d0d0f]/80 backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
-      >
-        {/* Desktop nav */}
-        <nav className="hidden justify-center px-6 py-5 md:flex">
-          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur-md">
+    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${solid ? "border-line bg-night/75 backdrop-blur-xl" : "border-transparent"}`}>
+      <div className="wrap flex h-[74px] items-center gap-3">
+        <Link href="/" className="mr-auto text-[17px] font-semibold">
+          Owen Battis
+        </Link>
+
+        <nav className="hidden items-center gap-1 text-sm lg:flex">
+          {links.map((link) => (
             <Link
-              href="/"
-              className="rounded-full px-5 py-2 font-semibold tracking-tight text-white transition hover:bg-white/[0.08]"
+              key={link.href}
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`mx-3 border-b-2 py-1 transition-colors ${isActive(link.href) ? "border-sun text-ink" : "border-transparent text-ink/75 hover:text-ink"}`}
             >
-              Owen Battis
+              {link.name}
             </Link>
-
-            <div className="h-5 w-px bg-white/10" />
-
-            {links.map((link) => {
-              const active =
-                pathname === link.href ||
-                (link.href === "/work" && pathname.startsWith("/work"));
-
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`rounded-full px-4 py-2 text-sm transition-all ${
-                    active
-                      ? "bg-white text-black shadow-inner"
-                      : "text-zinc-400 hover:bg-white/[0.08] hover:text-white"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </div>
+          ))}
         </nav>
 
-        {/* Mobile nav */}
-        <nav className="flex items-center justify-between px-5 py-4 md:hidden">
-          <Link
-            href="/"
-            className="font-semibold tracking-tight text-white"
-          >
-            Owen Battis
-          </Link>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]"
-            aria-label="Toggle menu"
-          >
-            <div className="flex flex-col gap-1.5">
-              <span
-                className={`block h-0.5 w-5 bg-white transition-all duration-300 ${
-                  menuOpen ? "translate-y-2 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-5 bg-white transition-all duration-300 ${
-                  menuOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block h-0.5 w-5 bg-white transition-all duration-300 ${
-                  menuOpen ? "-translate-y-2 -rotate-45" : ""
-                }`}
-              />
-            </div>
-          </button>
-        </nav>
-
-        {/* Mobile menu dropdown */}
-        <div
-          className={`overflow-hidden transition-all duration-300 md:hidden ${
-            menuOpen ? "max-h-96 border-t border-white/10" : "max-h-0"
-          }`}
+        <button
+          type="button"
+          onClick={() => setOpenOn(menuOpen ? null : pathname)}
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-xl border border-line lg:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
         >
-          <div className="flex flex-col gap-1 px-5 py-4">
-            {links.map((link) => {
-              const active =
-                pathname === link.href ||
-                (link.href === "/work" && pathname.startsWith("/work"));
+          <span className={`block h-0.5 w-5 bg-ink transition ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`block h-0.5 w-5 bg-ink transition ${menuOpen ? "opacity-0" : ""}`} />
+          <span className={`block h-0.5 w-5 bg-ink transition ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+        </button>
+      </div>
 
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`rounded-xl px-4 py-3 text-sm transition-all ${
-                    active
-                      ? "bg-violet-500/10 text-violet-300"
-                      : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </header>
-
-      <div className="h-20" />
-    </>
+      {menuOpen && (
+        <nav className="t-up flex flex-col gap-1 border-t border-line px-5 py-4 lg:hidden">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpenOn(null)}
+              className={`rounded-xl px-4 py-3 ${isActive(link.href) ? "bg-white/10 text-ink" : "text-mut"}`}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </header>
   );
 }
