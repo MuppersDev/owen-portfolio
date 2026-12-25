@@ -10,6 +10,7 @@ const features = [
     text: "A Windows launcher and flipping dashboard for Old School RuneScape. It's public, open source, and updates itself.",
     skills: "Product, design, AI-assisted development",
     link: "Read the case study",
+    href: "/work/tideline",
     image: { src: "/images/tideline/launcher.webp", alt: "The Tideline launcher with accounts, characters and a Play button", width: 2000, height: 1371 },
   },
   {
@@ -17,7 +18,16 @@ const features = [
     text: "Inside Tideline: seven category price indexes, margins after tax, and alerts when a price drops well below its usual level.",
     skills: "Data analysis, pricing, visualization",
     link: "See how it works",
+    href: "/work/tideline",
     image: { src: "/images/tideline/market.webp", alt: "Market Watch price indexes in Tideline", width: 2000, height: 1570 },
+  },
+  {
+    title: "Lord Arceuus",
+    text: "A Discord bot for a game clan: points, rank ups, submissions and boss records, plus the clan's name, look and recruitment posters.",
+    skills: "Community, brand, product design",
+    link: "Meet the bot",
+    href: "/work/lord-arceuus",
+    image: { src: "/images/ward/profile-panel.webp", alt: "A clan member profile card drawn by the bot", width: 1600, height: 900 },
   },
 ];
 
@@ -44,7 +54,7 @@ export default function WorkShowcase() {
               <h3 className="h3">{item.title}</h3>
               <p className="mt-4 text-mut">{item.text}</p>
               <p className="mt-4 text-sm text-sun">{item.skills}</p>
-              <Link href="/work/tideline" className="btn mt-7">{item.link}</Link>
+              <Link href={item.href} className="btn mt-7">{item.link}</Link>
             </div>
             <Tilt>
               <Image
